@@ -1,0 +1,19 @@
+[debug] [2026-01-30T03:10:55.852Z] ----------------------------------------------------------------------
+[debug] [2026-01-30T03:10:55.854Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Mac\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-01-30T03:10:55.854Z] CLI Version:   15.4.0
+[debug] [2026-01-30T03:10:55.855Z] Platform:      win32
+[debug] [2026-01-30T03:10:55.855Z] Node Version:  v24.13.0
+[debug] [2026-01-30T03:10:55.855Z] Time:          Fri Jan 30 2026 07:10:55 GMT+0400 (Gulf Standard Time)
+[debug] [2026-01-30T03:10:55.855Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\Mac\desktop\code\opticare
+

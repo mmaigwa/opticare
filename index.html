@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OptiCare — Care Without Borders</title>
+    <meta
+      name="description"
+      content="OptiCare: Patient Companion, Diagnostic Portal, Guardian Dashboard, Recovery Roadmap, Knowledge Base, and Privacy Vault."
+    />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <!-- Chart.js -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- TensorFlow.js + MobileNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.16.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+
+    <!-- Tesseract.js -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar d-none" id="mainNavbar">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a class="navbar-brand" href="#home">
+          <img class="brand-icon" src="./assets/logo/iconic_mark.png" alt="OptiCare" />
+          <span class="brand-word"><span class="brand-word-main">Opti</span><span class="brand-word-accent">Care</span></span>
+        </a>
+        <div class="d-flex align-items-center gap-2 oc-nav-actions">
+          <button id="authBtn" class="btn btn-outline-secondary btn-sm" type="button">Sign in</button>
+
+          <div id="profileMenu" class="dropdown d-none">
+            <button
+              id="profileBtn"
+              class="btn btn-outline-secondary btn-sm dropdown-toggle oc-avatar-btn"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <span id="profileAvatar" class="oc-avatar" aria-hidden="true"></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end oc-profile-dropdown">
+              <div class="px-3 py-2">
+                <div id="profileName" class="fw-semibold"></div>
+                <div id="profileEmail" class="small text-secondary"></div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button id="signOutBtn" class="dropdown-item text-danger" type="button">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+      <div id="app" class="fade-in">
+        <section class="oc-landing">
+          <div class="oc-landing-hero">
+            <div class="oc-landing-copy">
+              <img class="oc-landing-logo" src="./assets/logo/full_logo.png" alt="OptiCare" />
+              <h1 class="oc-landing-title">Care without borders.</h1>
+              <p class="oc-landing-subtitle">OptiCare helps you turn symptoms, vitals, and everyday photos into clear next steps.</p>
+              <div class="oc-landing-cta">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#authModal">Get started</button>
+                <a class="btn btn-outline-light oc-landing-cta-outline" href="#" id="learnMoreBtn">See what it does</a>
+              </div>
+              <div class="oc-landing-meta mt-2">AI insights are powered by Gemini.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="oc-footer-content">
+        <div class="oc-footer-tagline">"Care Without Borders, Insight Without Barriers"</div>
+        <div class="oc-footer-dev">
+          <a href="mailto:hello@opticare.dev" title="Contact Developer">
+            <i class="ti ti-mail"></i> hello@opticare.dev
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Welcome to OptiCare</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="text-center text-muted small my-3">
+              <span>Sign in with email</span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="vstack gap-3">
+              <div>
+                <label for="loginEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required />
+              </div>
+              <div>
+                <label for="loginPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required />
+              </div>
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
+                <button type="submit" class="btn btn-primary" style="background-color: var(--color-primary); border-color: var(--color-primary);">Sign in</button>
+                <button type="button" id="forgotPasswordBtn" class="btn btn-link btn-sm text-decoration-none" style="color: var(--color-text-secondary);">
+                  Forgot password?
+                </button>
+              </div>
+              <div id="loginError" class="text-danger small"></div>
+            </form>
+
+            <div class="text-center text-muted small my-3">
+              <span>Don't have an account? <button type="button" id="showSignupBtn" class="btn btn-link btn-sm p-0 text-decoration-none" style="color: var(--color-text-secondary);">Sign up</button></span>
+            </div>
+
+            <!-- Signup Form (hidden by default) -->
+            <form id="signupForm" class="vstack gap-3 d-none">
+              <div>
+                <label for="signupEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="signupEmail" placeholder="you@example.com" required />
+              </div>
+              <div>
+                <label for="signupPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="signupPassword" placeholder="At least 6 characters" minlength="6" required />
+                <div class="form-text small">At least 6 characters</div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="background-color: var(--color-primary); border-color: var(--color-primary);">Create Account</button>
+              <div id="signupInfo" class="text-secondary small"></div>
+              <div id="signupError" class="text-danger small"></div>
+              <div class="text-center">
+                <button type="button" id="showLoginBtn" class="btn btn-link btn-sm text-decoration-none" style="color: var(--color-text-secondary);">
+                  Back to sign in
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diagnostic Chat Modal -->
+    <div class="modal fade" id="chatModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Diagnostic Chat</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+              <span class="badge text-bg-primary" id="chatContextBadge">Context</span>
+              <span class="small text-secondary" id="chatHint"></span>
+            </div>
+            <div id="chatThread" class="vstack gap-2"></div>
+          </div>
+          <div class="modal-footer">
+            <div class="input-group">
+              <input id="chatInput" type="text" class="form-control" placeholder="Describe how you feel…" />
+              <button id="chatSend" class="btn btn-primary">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal fade" id="resultModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">AI Result</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="resultBody"></div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            <button id="applySuggestionsBtn" class="btn btn-success d-none">Apply Suggestions</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Developer Email Display -->
+    <div class="oc-floating-email">
+      <div class="small">
+        <div class="mb-1">
+          <i class="ti ti-mail me-1"></i>
+          hello@opticare.dev
+        </div>
+        <div>
+          <i class="ti ti-phone me-1"></i>
+          +91 99164 57585
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav class="navbar fixed-bottom d-sm-none">
+      <div class="container d-flex justify-content-around">
+        <button class="btn btn-link d-flex flex-column align-items-center" data-bottom-nav="dashboard">
+          <i class="ti ti-home"></i>
+          <span class="small">Home</span>
+        </button>
+        <button class="btn btn-link d-flex flex-column align-items-center" data-bottom-nav="scan">
+          <i class="ti ti-activity-heartbeat"></i>
+          <span class="small">Scan</span>
+        </button>
+        <button class="btn btn-link d-flex flex-column align-items-center" data-bottom-nav="roadmap">
+          <i class="ti ti-route"></i>
+          <span class="small">Plan</span>
+        </button>
+        <button class="btn btn-link d-flex flex-column align-items-center" data-bottom-nav="more">
+          <i class="ti ti-dots"></i>
+          <span class="small">More</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Scripts -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Firebase (optional) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
